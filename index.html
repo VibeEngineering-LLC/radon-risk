@@ -142,6 +142,9 @@
   .toolbar button{background:var(--card); color:var(--ink);
     border:1px solid var(--line); border-radius:20px; padding:6px 13px; font-size:13px; cursor:pointer}
   .toolbar button:hover{border-color:var(--accent)}
+  .toolbar a{background:var(--card); color:var(--ink); border:1px solid var(--line);
+    border-radius:20px; padding:6px 13px; font-size:13px; text-decoration:none}
+  .toolbar a:hover{border-color:var(--accent)}
   /* ── пошаговое описание ── */
   ol.steps{list-style:none; margin:0; padding:0; counter-reset:step}
   ol.steps>li{counter-increment:step; margin:0 0 20px; padding-left:44px; position:relative}
@@ -184,12 +187,20 @@
   body.simple [data-i18n="kDef"],body.simple [data-i18n="alaraDef"]{display:none}
   body.simple ol.steps .formula{display:none}
   body.simple ul.hint-list[data-i18n="step6Defs"]{display:none}
+  .fc-simple{display:none}
+  body.simple .fc-sci{display:none}
+  body.simple .fc-simple{display:block}
+  body.simple [data-i18n="flowLegendIntro"],body.simple ul.hint-list[data-i18n="flowLegend"]{display:none}
+  body.simple section[aria-label="table1"]{display:none}
+  body.simple .result .work{display:none}
+  body.simple .result .metrics{display:none}
+  body.simple details#refUd{display:none}
 </style>
 </head>
 <body>
 <div class="toolbar">
   <button id="langBtn" title="Language">EN</button>
-  <button id="modeBtn" title="Version">простая версия</button>
+  <a id="modeBtn" href="simple.html">простая версия</a>
   <button id="themeBtn" title="Theme"><span data-i18n="btnTheme">◑ тема</span></button>
 </div>
 <div class="wrap">
@@ -319,7 +330,7 @@
     <li><b>K<sub>p</sub>(t)</b> — коэффициент кратности из Табл.1 (безразмерный; только нормальный режим, только критерий (2)).</li>
     <li><b>Как читают Табл.1.</b> В таблице заданы не все длительности, а только опорные (4, 5, 6, 7, 8, 10, 12, 14, 20 суток, далее по месяцам). Если длительность теста попала между строками, берут строку с <b>меньшим</b> t: её значения U<sub>V</sub> и K<sub>p</sub> выше, то есть оценка получается более осторожной. Промежуточные значения не вычисляются. Пример из источника: для t&nbsp;=&nbsp;4,8&nbsp;суток берут строку «4&nbsp;суток», K<sub>p</sub>&nbsp;=&nbsp;1,74.</li>
   </ul>
-  <svg class="flowchart" viewBox="0 0 780 900" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="flowchart" style="margin-top:14px"
+  <svg class="flowchart fc-sci" viewBox="0 0 780 900" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="flowchart" style="margin-top:14px"
     <defs>
       <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
         <path class="fc-arrowhead" d="M0,0 L10,5 L0,10 z"/>
@@ -387,6 +398,63 @@
     <text class="fc-text fc-wait-t fc-small" x="280" y="806" data-i18n="fcC2">§7.1.3 — долгосрочный тест 2–12 мес.</text>
     <text class="fc-text fc-wait-t fc-small" x="280" y="823" data-i18n="fcC3">либо меры по снижению ОА радона (ALARA)</text>
   </svg>
+  <svg class="flowchart fc-simple" viewBox="0 0 780 900" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="flowchart-simple" style="margin-top:14px">
+    <defs>
+      <marker id="arrowS" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path class="fc-arrowhead" d="M0,0 L10,5 L0,10 z"/>
+      </marker>
+    </defs>
+
+    <path class="fc-line" marker-end="url(#arrowS)" d="M280,70 L280,103"/>
+    <path class="fc-line" marker-end="url(#arrowS)" d="M280,160 L280,188"/>
+    <path class="fc-line" marker-end="url(#arrowS)" d="M420,260 L468,260"/>
+    <path class="fc-line" marker-end="url(#arrowS)" d="M280,330 L280,383"/>
+    <path class="fc-line" marker-end="url(#arrowS)" d="M420,460 L450,460 L450,440 L468,440"/>
+    <path class="fc-line" marker-end="url(#arrowS)" d="M280,535 L280,583"/>
+    <path class="fc-line" marker-end="url(#arrowS)" d="M420,650 L450,650 L450,480 L468,480"/>
+    <path class="fc-line" marker-end="url(#arrowS)" d="M280,715 L280,758"/>
+
+    <text class="fc-edge" x="300" y="352" data-i18n="fcNo">нет</text>
+    <text class="fc-edge" x="300" y="557" data-i18n="fcNo">нет</text>
+    <text class="fc-edge" x="300" y="737" data-i18n="fcNo">нет</text>
+    <text class="fc-edge" x="432" y="252" data-i18n="fcYes">да</text>
+    <text class="fc-edge" x="432" y="432" data-i18n="fcYes">да</text>
+    <text class="fc-edge" x="432" y="642" data-i18n="fcYes">да</text>
+
+    <rect class="fc-rect" x="110" y="15" width="340" height="55" rx="10"/>
+    <text class="fc-text" x="280" y="37" data-i18n="fcsStart1">Прибор измерил средний уровень радона</text>
+    <text class="fc-text fc-small" x="280" y="55" data-i18n="fcsStart2">за несколько суток или месяцев</text>
+
+    <rect class="fc-rect" x="110" y="105" width="340" height="55" rx="10"/>
+    <text class="fc-text" x="280" y="127" data-i18n="fcsMargin1">К результату добавляется запас</text>
+    <text class="fc-text fc-small" x="280" y="145" data-i18n="fcsMargin2">на изменчивость газа и на погрешность прибора</text>
+
+    <polygon class="fc-decision" points="280,190 420,260 280,330 140,260"/>
+    <text class="fc-text" x="280" y="253" data-i18n="fcsD1a">Даже с запасом</text>
+    <text class="fc-text fc-small" x="280" y="270" data-i18n="fcsD1b">ниже нормы?</text>
+
+    <rect class="fc-ok" x="470" y="225" width="270" height="70" rx="10"/>
+    <text class="fc-text fc-ok-t" x="605" y="253" data-i18n="fcsA1">Всё в порядке</text>
+    <text class="fc-text fc-ok-t fc-small" x="605" y="271" data-i18n="fcsA2">дом защищать не нужно</text>
+
+    <polygon class="fc-decision" points="280,385 420,460 280,535 140,460"/>
+    <text class="fc-text" x="280" y="446" data-i18n="fcsD2a">Выше нормы даже по</text>
+    <text class="fc-text fc-small" x="280" y="465" data-i18n="fcsD2b">осторожной нижней оценке?</text>
+
+    <rect class="fc-bad" x="470" y="400" width="270" height="120" rx="10"/>
+    <text class="fc-text fc-bad-t" x="605" y="440" data-i18n="fcsB1">Радона много</text>
+    <text class="fc-text fc-bad-t fc-small" x="605" y="462" data-i18n="fcsB2">дом нужно защищать</text>
+    <text class="fc-text fc-bad-t fc-small" x="605" y="480" data-i18n="fcsB3">(герметизация, вентиляция)</text>
+
+    <polygon class="fc-decision" points="280,585 420,650 280,715 140,650"/>
+    <text class="fc-text" x="280" y="643" data-i18n="fcsD3a">Замер идёт уже</text>
+    <text class="fc-text fc-small" x="280" y="660" data-i18n="fcsD3b">9 месяцев или дольше?</text>
+
+    <rect class="fc-wait" x="110" y="760" width="340" height="95" rx="10"/>
+    <text class="fc-text fc-wait-t" x="280" y="787" data-i18n="fcsC1">Пока непонятно</text>
+    <text class="fc-text fc-wait-t fc-small" x="280" y="806" data-i18n="fcsC2">пусть прибор постоит ещё</text>
+    <text class="fc-text fc-wait-t fc-small" x="280" y="823" data-i18n="fcsC3">чем дольше замер, тем точнее ответ</text>
+  </svg>
 </section>
 
 <!-- ═══════════════ КАЛЬКУЛЯТОР ═══════════════ -->
@@ -448,7 +516,7 @@
     </div>
   </div>
 
-  <details class="ref">
+  <details class="ref" id="refRl">
     <summary data-i18n="refRlSummary">Норматив C<sub>ну</sub>: национальные ориентиры и в каких единицах они заданы</summary>
     <div class="refbody">
       <ul class="hint-list" data-i18n="hintRlList">
@@ -461,7 +529,7 @@
     </div>
   </details>
 
-  <details class="ref">
+  <details class="ref" id="refUd">
     <summary data-i18n="refUdSummary">Инструментальная неопределённость U<sub>и</sub>: что такое k, где взять значение, типовые цифры</summary>
     <div class="refbody">
       <p class="hint" data-i18n="hintUdWhere"><b>Где взять:</b> свидетельство о поверке/аттестации или паспорт (спецификация) прибора&nbsp;— строка «неопределённость измерения», «погрешность измерения (±)» или «неопределённость калибровки».</p>
@@ -485,7 +553,7 @@
 </section>
 
 <!-- ═══════════════ ТАБЛИЦА 1 ═══════════════ -->
-<section class="card">
+<section class="card" aria-label="table1">
   <h2 data-i18n="tableH2">Таблица 1 — временная неопределённость U<sub>V</sub>(t) и коэффициент кратности K<sub>p</sub>(t)</h2>
   <p class="hint" style="margin-top:0" data-i18n="tableHintTop">Приложение А источника. Если длительность теста попала между строками таблицы, берут строку с <b>меньшим</b> t — её значения выше, оценка более осторожная; промежуточные значения не вычисляются. Пример из источника: для t&nbsp;=&nbsp;4,8&nbsp;суток берут строку «4&nbsp;суток», K<sub>p</sub>&nbsp;=&nbsp;1,74.</p>
 
@@ -660,6 +728,14 @@ var I18N = {
     fcC1:"(c) СЕРАЯ ЗОНА",
     fcC2:"§7.1.3 — долгосрочный тест 2–12 мес.",
     fcC3:"либо меры по снижению ОА радона (ALARA)",
+    fcsStart1:"Прибор измерил средний уровень радона", fcsStart2:"за несколько суток или месяцев",
+    fcsMargin1:"К результату добавляется запас", fcsMargin2:"на изменчивость газа и на погрешность прибора",
+    fcsD1a:"Даже с запасом", fcsD1b:"ниже нормы?",
+    fcsA1:"Всё в порядке", fcsA2:"дом защищать не нужно",
+    fcsD2a:"Выше нормы даже по", fcsD2b:"осторожной нижней оценке?",
+    fcsB1:"Радона много", fcsB2:"дом нужно защищать", fcsB3:"(герметизация, вентиляция)",
+    fcsD3a:"Замер идёт уже", fcsD3b:"9 месяцев или дольше?",
+    fcsC1:"Пока непонятно", fcsC2:"пусть прибор постоит ещё", fcsC3:"чем дольше замер, тем точнее ответ",
     flowLegendIntro:"Величины на схеме:",
     flowLegend:"<li><b>C(t)</b> — измеренная средняя ОА радона за время теста, Бк/м³.</li><li><b>t</b> — длительность теста, сутки.</li><li><b>C<sub>ну</sub></b> — норматив на среднегодовую концентрацию, Бк/м³.</li><li><b>U<sub>V</sub></b> — временная неопределённость из Табл.1 (относительная, k=2) — доминирующий вклад.</li><li><b>U<sub>и</sub></b> — инструментальная неопределённость прибора, с сертификата (относительная, k=2).</li><li><b>K<sub>p</sub>(t)</b> — коэффициент кратности из Табл.1 (безразмерный; только нормальный режим, только критерий (2)).</li><li><b>Как читают Табл.1.</b> В таблице заданы не все длительности, а только опорные (4, 5, 6, 7, 8, 10, 12, 14, 20 суток, далее по месяцам). Если длительность теста попала между строками, берут строку с <b>меньшим</b> t: её значения U<sub>V</sub> и K<sub>p</sub> выше, то есть оценка получается более осторожной. Промежуточные значения не вычисляются. Пример из источника: для t&nbsp;=&nbsp;4,8&nbsp;суток берут строку «4&nbsp;суток», K<sub>p</sub>&nbsp;=&nbsp;1,74.</li>",
 
@@ -822,6 +898,14 @@ var I18N = {
     fcC1:"(c) GREY ZONE",
     fcC2:"§7.1.3 — long-term test 2–12 months,",
     fcC3:"or radon-reduction measures (ALARA)",
+    fcsStart1:"The device measured the average radon level", fcsStart2:"over several days or months",
+    fcsMargin1:"A margin is added to the result", fcsMargin2:"for the gas's variability and the device's error",
+    fcsD1a:"Below the limit", fcsD1b:"even with the margin?",
+    fcsA1:"All fine", fcsA2:"no protection needed",
+    fcsD2a:"Above the limit even by the", fcsD2b:"cautious lower estimate?",
+    fcsB1:"Too much radon", fcsB2:"the home needs protection", fcsB3:"(sealing, ventilation)",
+    fcsD3a:"Has the measurement run", fcsD3b:"9 months or longer?",
+    fcsC1:"Not clear yet", fcsC2:"let the device keep running", fcsC3:"the longer it runs, the surer the answer",
     flowLegendIntro:"Quantities in the diagram:",
     flowLegend:"<li><b>C(t)</b> — the measured average radon activity concentration over the test, Bq/m³.</li><li><b>t</b> — test duration, days.</li><li><b>C<sub>RL</sub></b> — the reference level for the annual-average concentration, Bq/m³.</li><li><b>U<sub>V</sub></b> — temporal uncertainty from Table 1 (relative, k=2) — the dominant contribution.</li><li><b>U<sub>D</sub></b> — the device's instrumental uncertainty, from its certificate (relative, k=2).</li><li><b>MF(t)</b> — multiplicity factor from Table 1 (dimensionless; normal mode only, criterion (2) only).</li><li><b>How Table 1 is read.</b> The table lists only reference durations (4, 5, 6, 7, 8, 10, 12, 14, 20 days, then months). If the test duration falls between rows, take the row with the <b>smaller</b> t: its U<sub>V</sub> and MF values are higher, making the estimate more conservative. Intermediate values are not computed. Example from the source: for t&nbsp;=&nbsp;4.8&nbsp;days use the \"4 days\" row, MF&nbsp;=&nbsp;1.74.</li>",
 
@@ -894,6 +978,7 @@ var I18N = {
 // Ключи, которых здесь нет (калькулятор, таблицы, схема), остаются научными.
 var SIMPLE = {
   ru:{
+    title:"Радон в доме: проверьте свой замер — просто о методе",
     sub1:"Проверьте свой замер радона: достаточно ли он длился, чтобы доверять выводу.",
     introH2:"О методе простыми словами",
     introH3a:"В чём проблема",
@@ -926,9 +1011,36 @@ var SIMPLE = {
     step7H3:"7. Три возможных ответа",
     step7P:"«Соответствует» — всё в порядке. «Не соответствует» — радона много, дом нужно защищать (это решаемая задача: герметизация подвала, вентиляция). «Серая зона» — данных пока мало, пусть прибор постоит ещё; если ясности нет и после 9 месяцев, считается, что норма не выполнена.",
     step8H3:"8. Если нужен документ",
-    step8P:"Официальное заключение оформляет аккредитованная лаборатория. Замер бытовым прибором — способ понять, стоит ли её приглашать."
+    step8P:"Официальное заключение оформляет аккредитованная лаборатория. Замер бытовым прибором — способ понять, стоит ли её приглашать.",
+    flowH2:"Как принимается решение",
+    flowIntro:"Проверки идут по порядку — до первого сработавшего условия.",
+    lblMode:"Как живёт помещение",
+    optModeNormal:"обычная жизнь", optModeRestricted:"всё закрыто",
+    hintMode:"«Обычная жизнь» — в помещении живут и проветривают как всегда (замер от 4 суток). «Всё закрыто» — пустое помещение с закрытыми окнами и дверями (от 2 суток).",
+    lblCt:"Показание прибора",
+    hintCt:"Средний уровень за весь замер — прибор считает его сам. Единицу выберите справа, пересчёт автоматический.",
+    lblDur:"Сколько длился замер",
+    hintDur:"Сколько суток (или месяцев) прибор простоял в комнате.",
+    lblRl:"Норма",
+    hintRl:"Для жилых домов в России — 400 Бк/м³. Нормы других стран — в справке ниже.",
+    lblUd:"Погрешность прибора",
+    hintUd:"Из паспорта прибора. Если точно не знаете — ставьте 30.",
+    refRlSummary:"Какая норма в разных странах",
+    warnUd:"Погрешность меньше 20 % у радон-мониторов не встречается — проверьте значение.",
+    warnT12:"Замер дольше 12 месяцев: расчёт выполнен как для 12 месяцев.",
+    errMinNormal:"При обычной жизни в помещении замер должен длиться не меньше 4 суток.",
+    errMinRestricted:"В закрытом пустом помещении замер должен длиться не меньше 2 суток.",
+    noteConverted:"Значения пересчитаны в Бк/м³ — единицы, в которых записана норма.",
+    v_ok:"Всё в порядке",
+    e_ok:"Даже с запасом на изменчивость газа уровень ниже нормы. Вероятность ошибки — не больше 5 %.",
+    v_bad:"Радона много",
+    e_bad2:"Даже по осторожной нижней оценке уровень выше нормы. Дом нужно защищать от радона — это решаемая задача (герметизация подвала, вентиляция).",
+    e_bad9:"Прибор стоял 9 месяцев или дольше, а уверенности «всё в порядке» так и не появилось — по правилам это считается превышением. Дом нужно защищать от радона.",
+    v_wait:"Пока непонятно",
+    e_wait:"Данных недостаточно. Пусть прибор постоит ещё: чем дольше замер, тем точнее ответ."
   },
   en:{
+    title:"Radon at home: check your measurement — the plain version",
     sub1:"Check your radon measurement: did it run long enough to trust the conclusion.",
     introH2:"The method in plain words",
     introH3a:"What the problem is",
@@ -961,10 +1073,37 @@ var SIMPLE = {
     step7H3:"7. Three possible answers",
     step7P:"Complies — all fine. Does not comply — too much radon, the home needs protection (a solvable task: sealing the basement, ventilation). Grey zone — not enough data yet, let the device keep running; if there is still no clarity after 9 months, the limit is considered not met.",
     step8H3:"8. If you need a document",
-    step8P:"An official report is issued by an accredited laboratory. A measurement with a consumer device is the way to find out whether you should call one."
+    step8P:"An official report is issued by an accredited laboratory. A measurement with a consumer device is the way to find out whether you should call one.",
+    flowH2:"How the decision is made",
+    flowIntro:"The checks run in order — until the first condition fires.",
+    lblMode:"How the room is used",
+    optModeNormal:"normal life", optModeRestricted:"all closed",
+    hintMode:"Normal life — the room is lived in and aired as usual (measurement from 4 days). All closed — an empty room with windows and doors shut (from 2 days).",
+    lblCt:"Device reading",
+    hintCt:"The average over the whole measurement — the device computes it itself. Pick the unit on the right; conversion is automatic.",
+    lblDur:"How long the measurement ran",
+    hintDur:"How many days (or months) the device stood in the room.",
+    lblRl:"The limit",
+    hintRl:"For dwellings in Russia — 400 Bq/m³. Other countries' limits are in the reference below.",
+    lblUd:"Device error",
+    hintUd:"From the device's datasheet. If unsure, use 30.",
+    refRlSummary:"Limits in different countries",
+    warnUd:"An error below 20% does not occur in radon monitors — check the value.",
+    warnT12:"Measurement longer than 12 months: computed as for 12 months.",
+    errMinNormal:"With normal life in the room the measurement must run at least 4 days.",
+    errMinRestricted:"In a closed empty room — at least 2 days.",
+    noteConverted:"Values converted to Bq/m³ — the units the limit is written in.",
+    v_ok:"All fine",
+    e_ok:"Even with the margin for the gas's variability the level is below the limit. The chance of error is at most 5%.",
+    v_bad:"Too much radon",
+    e_bad2:"Even by the cautious lower estimate the level is above the limit. The home needs radon protection — a solvable task (sealing the basement, ventilation).",
+    e_bad9:"The device has run for 9 months or more, and confidence that all is fine never came — by the rules this counts as exceeding the limit. The home needs radon protection.",
+    v_wait:"Not clear yet",
+    e_wait:"Not enough data. Let the device keep running: the longer the measurement, the surer the answer."
   }
 };
 var MODE = "sci";
+var CURDICT = I18N.ru;
 var LANG = "ru";
 
 function applyLang(lang){
@@ -976,6 +1115,7 @@ function applyLang(lang){
     var over = SIMPLE[lang];
     for(k in over) dict[k] = over[k];
   }
+  CURDICT = dict;
   document.documentElement.setAttribute("lang", lang);
   document.title = dict.title;
   document.querySelectorAll("[data-i18n]").forEach(function(el){
@@ -989,7 +1129,7 @@ function applyLang(lang){
 }
 
 function calc(){
-  var L = I18N[LANG];
+  var L = CURDICT;
   var out=document.getElementById("out");
   var mode=document.getElementById("mode").value;
   var ctRaw=parseFloat(document.getElementById("ct").value);
@@ -1125,10 +1265,6 @@ function calc(){
 
 document.getElementById("langBtn").addEventListener("click",function(){
   applyLang(LANG==="ru" ? "en" : "ru");
-});
-document.getElementById("modeBtn").addEventListener("click",function(){
-  MODE = (MODE==="simple") ? "sci" : "simple";
-  applyLang(LANG);
 });
 document.getElementById("themeBtn").addEventListener("click",function(){
   var cur=document.documentElement.getAttribute("data-theme");
